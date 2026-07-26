@@ -1,0 +1,39 @@
+# =========================================================
+# ===    KAFKA BROKER SETUP COMMANDS                    ===
+# =========================================================
+#
+# --- STEP 1: Start ZooKeeper Server ---
+# (run in Terminal 1)
+cd /opt/kafka
+bin/zookeeper-server-start.sh config/zookeeper.properties
+
+
+# --- STEP 2: Configure and Start Kafka Broker ---
+# (Run in Terminal 2 and leave it running)
+#
+# Edit the 'config/server.properties' file and add/modify this line:
+#
+advertised.listeners=PLAINTEXT://172.29.215.184:9092
+#
+# After saving the file, run the command below.
+#
+cd /opt/kafka
+bin/kafka-server-start.sh config/server.properties
+
+
+# --- STEP 3: Create Kafka Topics ---
+# (Run in Terminal 3)
+#
+bin/kafka-topics.sh --create --topic topic-cpu --bootstrap-server 172.29.215.184:9092
+
+bin/kafka-topics.sh --create --topic topic-mem --bootstrap-server 172.29.215.184:9092
+
+bin/kafka-topics.sh --create --topic topic-net --bootstrap-server 172.29.215.184:9092
+
+bin/kafka-topics.sh --create --topic topic-disk --bootstrap-server 172.29.215.184:9092
+
+
+# ---STEP 4: Verify Topics ---
+#
+cd /opt/kafka
+bin/kafka-topics.sh --list --bootstrap-server 172.29.215.184:9092
