@@ -18,12 +18,12 @@ dataset.csv → Producer → Kafka Topics → Consumers → CSVs → Spark Jobs 
 
 | File | Purpose |
 |---|---|
-| `team_47_producer.py` | Reads dataset and sends to Kafka |
-| `team_47_consumer1.py` | Saves CPU + memory metrics to CSV |
-| `team_47_consumer2.py` | Saves network + disk metrics to CSV |
-| `team_47_spark_job_1.py` | CPU/memory aggregation and alerting |
-| `team_47_spark_job_2.py` | Network/disk aggregation and alerting |
-| `team_47_broker.txt` | Kafka broker setup commands |
+| `producer.py` | Reads dataset and sends to Kafka |
+| `consumer1.py` | Saves CPU + memory metrics to CSV |
+| `consumer2.py` | Saves network + disk metrics to CSV |
+| `spark_job_1.py` | CPU/memory aggregation and alerting |
+| `spark_job_2.py` | Network/disk aggregation and alerting |
+| `broker.txt` | Kafka broker setup commands |
 
 ## Dependencies
 
@@ -36,13 +36,13 @@ dataset.csv → Producer → Kafka Topics → Consumers → CSVs → Spark Jobs 
 ```bash
 # 1. Start ZooKeeper and Kafka broker
 # 2. Run the producer
-python team_47_producer.py
+python producer.py
 
 # 3. Run consumers (separate terminals)
-python team_47_consumer1.py
-python team_47_consumer2.py
+python consumer1.py
+python consumer2.py
 
 # 4. Run Spark jobs
-spark-submit team_47_spark_job_1.py
-spark-submit team_47_spark_job_2.py
+spark-submit spark_job_1.py
+spark-submit spark_job_2.py
 ```
